@@ -12,22 +12,18 @@ import java.util.UUID;
 
 @RestController
 public class RestaurantController {
-
-
+    
     private RestaurantService service;
-
 
     @Autowired
     public RestaurantController(RestaurantService service) {
         this.service = service;
     }
 
-
     @GetMapping("/restaurants")
     public List<Restaurant> getAllRestaurants() {
         return service.getAll();
     }
-
 
     @PostMapping("/restaurants")
     public Restaurant create(@RequestBody Restaurant restaurant) {
@@ -47,6 +43,16 @@ public class RestaurantController {
     @DeleteMapping("/restaurants/{id}")
     public Restaurant delete(@PathVariable UUID id) {
         return service.delete(id);
+    }
+
+    @GetMapping("/restaurants/name/{name}")
+    public Restaurant getRestaurantByName(@PathVariable String name) {
+        return service.getRestaurantByName(name);
+    }
+
+    @GetMapping("/restaurants/location/{location}")
+    public List<Restaurant> getRestaurantByLocation(@PathVariable String location) {
+        return service.getRestaurantByLocation(location);
     }
 
 }
