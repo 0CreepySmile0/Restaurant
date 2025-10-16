@@ -18,7 +18,7 @@ public class Restaurant {
 
     @Id
     @GeneratedValue
-    private int id;
+    private UUID id;
 
     private String name;
     private double rating;
